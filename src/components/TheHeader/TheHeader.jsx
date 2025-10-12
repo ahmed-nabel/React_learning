@@ -1,31 +1,31 @@
-import { useEffect } from "react";
+import { Container, Nav } from "react-bootstrap";
+import { Link, NavLink } from "react-router";
+
 import "./TheHeader.css";
 
-function TheHeader({ headerLinks }) {
-  console.log("hello from before child useEffect");
-  useEffect(() => {
-    console.log("hello from child useEffect");
-    return function () {
-      console.log("hello from child useEffect after unmount");
-    };
-  });
+const navLinks = [
+  { path: "/", name: "Home" },
+  { path: "/cart", name: "Cart" },
+  { path: "/product-details", name: "ProductDetails" },
+  { path: "/login", name: "Login" },
+  { path: "/register", name: "Register" },
+  { path: "/category", name: "Category" },
+];
 
-  console.log("hello from after child useEffect");
+export default function TheHeader() {
   return (
     <header>
-      <nav>
-        <ul>
-          {headerLinks.map(({ title, path }) => {
-            return (
-              <li key={path}>
-                <a href={path}>{title}</a>
+      <Container>
+        <Nav>
+          <ul className="nav-list">
+            {navLinks.map(({ path, name }) => (
+              <li key={path} className="nav-item">
+                <NavLink to={path}>{name}</NavLink>
               </li>
-            );
-          })}
-        </ul>
-      </nav>
+            ))}
+          </ul>
+        </Nav>
+      </Container>
     </header>
   );
 }
-
-export default TheHeader;
