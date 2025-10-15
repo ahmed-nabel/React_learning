@@ -3,16 +3,22 @@ import { Container } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import useFetching from "../../hooks/useFetching";
+// import { useLoaderData } from "react-router-dom";
 
 const URL = "https://fakestoreapi.com/products/";
 
-export default function ProductDetails() {
+// async function productData() {
+//   const res = await fetch(URL);
+//   return res.json();
+// }
+
+function ProductDetails() {
   const { fetchProductDetails, isLoading, isError, data, id } =
     useFetching(URL);
   useEffect(() => {
     fetchProductDetails();
   }, [id]);
-
+  // const users = useLoaderData();
   return (
     <div>
       <Container>
@@ -34,7 +40,15 @@ export default function ProductDetails() {
             </Card.Body>
           </Card>
         )}
+
+        {/* <ul>
+          {users.map((user) => (
+            <li key={user.id}>{user.title}</li>
+          ))}
+        </ul> */}
       </Container>
     </div>
   );
 }
+
+export { ProductDetails };

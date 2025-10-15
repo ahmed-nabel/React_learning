@@ -10,6 +10,7 @@ const navLinks = [
   { path: "/login", name: "Login" },
   { path: "/register", name: "Register" },
   { path: "/category", name: "Category" },
+  { path: "/admin", name: "Admin" },
 ];
 
 export default function TheHeader() {

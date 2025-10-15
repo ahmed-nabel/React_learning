@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import TheHeader from "../../components/TheHeader/TheHeader";
 import TheFooter from "./../../components/TheFooter/TheFooter";
+import MyForm from "@/components/MyForm/MyForm";
 
 export default function MainLayout() {
   return (
@@ -8,7 +9,9 @@ export default function MainLayout() {
       <TheHeader />
       <main>
         <Outlet />
+        <MyForm />
       </main>
+
       <TheFooter />
     </div>
   );
