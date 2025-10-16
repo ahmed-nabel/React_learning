@@ -1,7 +1,7 @@
 import { Container, Nav } from "react-bootstrap";
 import { Link, NavLink } from "react-router";
 
-import "./TheHeader.css";
+import classes from "./TheHeader.module.css";
 
 const navLinks = [
   { path: "/", name: "Home" },
@@ -15,7 +15,7 @@ const navLinks = [
 
 export default function TheHeader() {
   return (
-    <header>
+    <header className={classes.header}>
       <Container>
         <Nav>
           <ul className="nav-list">

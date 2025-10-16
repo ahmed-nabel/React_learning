@@ -1,0 +1,19 @@
+.nav-item a {
+  color: black;
+}
+
+.nav-item a.active {
+  color: blue;
+}
+
+.header {
+  background-color: red;
+}
+
+.header :global(.nav-list) {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
